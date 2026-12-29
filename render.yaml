@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: zyf-tora
+    runtime: docker
+    plan: starter
+    healthCheckPath: /logo.png
+    disk:
+      name: zyf-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: MONETAG_ZONE_ID
+        sync: false

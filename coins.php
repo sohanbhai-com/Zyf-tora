@@ -92,7 +92,7 @@ route('POST', '/api/admin/file', function ($c) {
     require_admin();
     $raw = base64_decode((string)post_val($c, 'data'), true);
     if ($raw === false || $raw === '') fail(400, 'invalid', 'ফাইল পাওয়া যায়নি।');
-    $dir = ROOT;
+    $dir = Db::dir();
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     $id = bin2hex(random_bytes(16));
     if (file_put_contents("$dir/file_$id", $raw) === false) fail(500, 'error', 'ফাইল সেভ হয়নি।');
@@ -103,7 +103,7 @@ route('GET', '/api/orders/:id/file', function ($c) {
     $p = explode('/', trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/'));
     $o = Db::get('orders', $p[count($p) - 2]);
     if (!$o || $o['userId'] !== $u['id'] || empty($o['fileId']) || $o['status'] !== 'success') fail(404, 'not_found', 'Not found.');
-    $f = ROOT . '/file_' . basename($o['fileId']);
+    $f = Db::dir() . '/file_' . basename($o['fileId']);
     if (!is_file($f)) fail(404, 'not_found', 'File missing.');
     Db::unlock();
     header('Content-Type: application/octet-stream');

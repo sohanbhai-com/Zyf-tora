@@ -16,7 +16,7 @@ class Db {
     private static $dirty = array();
     private static $lock = null;
 
-    static function dir() { return ROOT; }
+    static function dir() { return getenv('DATA_DIR') ?: ROOT; }
     static function lock() {
         if (!is_dir(self::dir())) @mkdir(self::dir(), 0755, true);
         self::$lock = @fopen(self::dir() . '/.lock', 'c');
