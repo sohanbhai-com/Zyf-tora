@@ -1,0 +1,151 @@
+<section id="account-sec" class="hidden animate-fade-in pb-24 -mx-3 -mt-3 min-h-screen" style="background:linear-gradient(180deg,#e7eefc 0,#eef2fb 420px,#f3f5fb 100%);">
+
+            <!-- Hero avatar -->
+            <div class="flex justify-center pt-[30px] pb-[7px]">
+                <div class="relative w-[80px] h-[80px]">
+                    <div class="w-full h-full rounded-full bg-white p-[3px]" style="box-shadow:0 8px 22px rgba(30,64,175,.18);">
+                        <div id="profile-img-container" class="w-full h-full rounded-full overflow-hidden flex items-center justify-center" style="background:#e93e7b;">
+                            <span id="profile-initial" class="text-[44px] leading-none text-white font-medium">U</span>
+                            <img id="acc-profile-img" src="" class="w-full h-full object-cover hidden" alt="">
+                        </div>
+                    </div>
+                    <span class="absolute right-[1px] bottom-[3px] w-[17px] h-[17px] rounded-full border-[3px] border-white" style="background:#22c55e;"></span>
+                </div>
+            </div>
+
+            <!-- Profile panel -->
+            <div class="mx-[7px] rounded-b-[30px] rounded-t-[6px] px-[19px] pt-[18px] pb-[19px]" style="background:linear-gradient(180deg,#dfe9fb 0,#eaf0fc 45%,#f4f6fc 100%); box-shadow:0 14px 36px rgba(30,64,175,.08); border:1px solid rgba(255,255,255,.7);">
+                <div class="flex items-center justify-center gap-[10px]">
+                    <h2 id="acc-profile-name" class="text-[26px] leading-none font-bold truncate max-w-[210px]" style="color:#0b1220; letter-spacing:-0.03em;">User</h2>
+                    <span class="shrink-0 inline-flex items-center gap-[7px] h-[22px] px-[10px] rounded-full text-[13px] font-semibold" style="background:#dcfce7; border:1px solid #bbf7d0; color:#15803d;">
+                        <span class="w-[7px] h-[7px] rounded-full" style="background:#22c55e;"></span>Verified
+                    </span>
+                </div>
+
+                <div class="mt-[13px] flex items-center justify-center gap-[14px] text-[13.5px] font-medium" style="color:#64748b;">
+                    <span class="inline-flex items-center gap-[6px]"><i class="far fa-shield text-[14px]" style="color:#94a3b8;"></i>Support PIN: <span id="acc-support-pin">...</span></span>
+                    <span class="inline-flex items-center gap-[6px]"><i class="fas fa-star text-[14px]" style="color:#94a3b8;"></i>Verified Account</span>
+                </div>
+
+                <!-- Member card -->
+                <div class="mx-[19px] mt-[20px] h-[51px] rounded-full flex items-center px-[16px]" style="background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.9); box-shadow:0 6px 16px rgba(30,64,175,.07);">
+                    <span id="member-badge" class="shrink-0 w-[30px] flex justify-center"></span>
+                    <div class="flex-1 text-center pr-[30px]">
+                        <p id="member-title" class="text-[17px] leading-[19px] font-bold" style="color:#0b1220;">Bronze Member</p>
+                        <p id="member-sub" class="text-[13.5px] leading-[17px]" style="color:#64748b;">Level 1 / Current Rank</p>
+                    </div>
+                </div>
+
+                <!-- Wallet card -->
+                <div class="mt-[24px] rounded-[28px] px-[19px] pt-[18px] pb-[19px]" style="background:linear-gradient(135deg,#ffffff 35%,#e3ecfd 100%); border:1px solid rgba(255,255,255,.9); box-shadow:0 12px 30px rgba(30,64,175,.10);">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[14px] font-semibold" style="color:#64748b;">Wallet Balance</p>
+                        <button id="acc-refresh-btn" onclick="refreshAccountStats()" aria-label="Refresh" class="w-[30px] h-[30px] rounded-full flex items-center justify-center bg-white active:scale-95 transition" style="border:1px solid #e2e8f0; color:#334155;">
+                            <i class="fas fa-rotate-right text-[12px]"></i>
+                        </button>
+                    </div>
+                    <div class="mt-[20px] flex items-baseline gap-[10px]">
+                        <span class="text-[24px] font-bold" style="color:#64748b;">🪙</span>
+                        <span id="acc-profile-balance" class="text-[42px] leading-none font-extrabold" style="color:#0b1220;">0</span>
+                    </div>
+                    <button onclick="showSec('addmoney')" class="mt-[20px] w-full h-[38px] rounded-full text-white text-[16px] font-bold active:scale-[.98] transition" style="background:linear-gradient(90deg,#0f1f4b 0,#1558c8 60%,#1d74f5 100%); box-shadow:0 8px 18px rgba(21,88,200,.25);">Claim Coin</button>
+                </div>
+            </div>
+
+            <!-- Rank card -->
+            <div id="rk-card" class="relative overflow-hidden mx-[7px] mt-[19px] rounded-[24px] px-[30px] pt-[20px] pb-[26px] text-white" style="background:linear-gradient(160deg,#5e3114 0%,#8a4f20 45%,#c98544 100%); box-shadow:0 14px 30px rgba(0,0,0,.12);">
+                <div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.12) 36%,transparent 46%);"></div>
+                <div class="relative">
+                    <div class="flex items-center justify-center gap-[16px]">
+                        <div class="w-[84px] h-[84px] rounded-full flex items-center justify-center" style="border:2px solid rgba(255,255,255,.28); background:rgba(255,255,255,.06);">
+                            <span id="rk-badge"></span>
+                        </div>
+                        <span id="rk-level" class="text-[15px] font-medium text-white/80">Level 1</span>
+                    </div>
+                    <p class="mt-[14px] text-center text-[13px] font-semibold tracking-[0.22em] text-white/60">CURRENT RANK</p>
+                    <h3 id="rk-name" class="mt-[8px] text-center text-[23px] leading-none font-bold">Bronze</h3>
+                    <p id="rk-tagline" class="mt-[12px] text-center text-[13.5px] text-white/85">Start your journey from Bronze.</p>
+
+                    <div class="mt-[22px] flex items-center justify-between text-[14px] font-bold">
+                        <span id="rk-range">0 - 100 🪙</span>
+                        <span id="rk-percent">1%</span>
+                    </div>
+                    <div class="relative mt-[10px] h-[11px] rounded-full" style="background:rgba(255,255,255,.2);">
+                        <div id="rk-bar" class="absolute left-0 top-0 h-full rounded-full" style="width:1%; min-width:11px; background:linear-gradient(90deg,#fde68a,#fbbf24);"></div>
+                        <span class="absolute right-0 top-0 w-[11px] h-[11px] rounded-full bg-white/90"></span>
+                    </div>
+                    <p id="rk-need" class="mt-[12px] text-center text-[13.5px] text-white/85">Need only <b>101 🪙</b> to unlock <b>Silver</b></p>
+
+                    <div class="mt-[24px] rounded-[26px] p-[16px] flex gap-[14px]" style="background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);">
+                        <div class="shrink-0 w-[38px] h-[38px] rounded-[12px] flex items-center justify-center" style="background:rgba(255,255,255,.16);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff7d6"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6zM18 12l.9 2.1L21 15l-2.1.9L18 18l-.9-2.1L15 15l2.1-.9zM17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[15.5px] leading-[21px] font-bold">Unlock More Premium Products</p>
+                            <p class="mt-[6px] text-[12.5px] leading-[17px] text-white/80">Top up more to increase your Total Spend and Rank, then unlock premium products, low-rate topups, verified profile icons, and future VIP benefits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mx-[7px] mt-[19px] grid grid-cols-2 gap-x-[8px] gap-y-[7px]">
+                <div class="h-[60px] rounded-[20px] bg-white/90 flex items-center pl-[23px] gap-[13px]" style="box-shadow:0 4px 12px rgba(30,64,175,.05);">
+                    <i class="fas fa-clipboard-list w-[28px] text-center text-[22px]" style="color:#2563eb;"></i>
+                    <div><p class="text-[11px] font-medium tracking-[0.12em]" style="color:#64748b;">ORDERS</p><p id="acc-total-orders" class="text-[18px] leading-[22px] font-bold" style="color:#0b1220;">0</p></div>
+                </div>
+                <div class="h-[60px] rounded-[20px] bg-white/90 flex items-center pl-[23px] gap-[13px]" style="box-shadow:0 4px 12px rgba(30,64,175,.05);">
+                    <i class="fas fa-dollar-sign w-[28px] text-center text-[22px]" style="color:#f59e0b;"></i>
+                    <div><p class="text-[11px] font-medium tracking-[0.12em]" style="color:#64748b;">TOTAL SPEND</p><p class="text-[18px] leading-[22px] font-bold" style="color:#0b1220;"><span id="acc-total-spent">0</span> Tk</p></div>
+                </div>
+                <div class="h-[60px] rounded-[20px] bg-white/90 flex items-center pl-[23px] gap-[13px]" style="box-shadow:0 4px 12px rgba(30,64,175,.05);">
+                    <i class="fas fa-calendar-day w-[28px] text-center text-[22px]" style="color:#ef4444;"></i>
+                    <div><p class="text-[11px] font-medium tracking-[0.12em]" style="color:#64748b;">WEEKLY SPEND</p><p class="text-[18px] leading-[22px] font-bold" style="color:#0b1220;"><span id="acc-weekly-spent">0</span> Tk</p></div>
+                </div>
+                <div class="h-[60px] rounded-[20px] bg-white/90 flex items-center pl-[23px] gap-[13px]" style="box-shadow:0 4px 12px rgba(30,64,175,.05);">
+                    <i class="fas fa-star-of-david w-[28px] text-center text-[22px]" style="color:#22c55e;"></i>
+                    <div><p class="text-[11px] font-medium tracking-[0.12em]" style="color:#64748b;">RANK</p><p id="acc-rank-name" class="text-[18px] leading-[22px] font-bold" style="color:#0b1220;">Bronze</p></div>
+                </div>
+            </div>
+
+            <!-- Rank journey -->
+            <div class="mx-[7px] mt-[19px] rounded-[26px] bg-white/95 px-[15px] pt-[17px] pb-[16px]" style="box-shadow:0 8px 22px rgba(30,64,175,.06);">
+                <p class="text-[12px] font-bold tracking-[0.25em]" style="color:#0f1b3d;">RANK JOURNEY</p>
+                <div class="mt-[8px] flex items-center justify-between">
+                    <h3 class="serif-t text-[23px] leading-none" style="color:#0b1220;">Your Path</h3>
+                    <span id="rk-count" class="px-[7px] py-[3px] rounded text-[15px] leading-none" style="background:#fdf0f6; color:#1f2937;">1/8</span>
+                </div>
+                <div id="rk-list" class="relative mt-[26px]"></div>
+            </div>
+
+            <!-- Account info -->
+            <div class="mx-[7px] mt-[19px] rounded-[26px] bg-white/95 px-[15px] pt-[17px] pb-[15px]" style="box-shadow:0 8px 22px rgba(30,64,175,.06);">
+                <p class="text-[12px] font-bold tracking-[0.25em]" style="color:#0f1b3d;">ACCOUNT</p>
+                <h3 class="serif-t mt-[8px] text-[23px] leading-none" style="color:#0b1220;">User Information</h3>
+                <div class="mt-[26px] space-y-[12px]">
+                    <div class="h-[64px] rounded-[22px] flex items-center gap-[14px] px-[16px]" style="background:#f8fafd; box-shadow:0 2px 8px rgba(30,64,175,.04);">
+                        <span class="w-[38px] h-[38px] rounded-[12px] flex items-center justify-center" style="background:#e8f0fe; color:#2563eb;"><i class="fas fa-user text-[17px]"></i></span>
+                        <div class="min-w-0"><p class="text-[11px] tracking-[0.1em]" style="color:#64748b;">NAME</p><p id="acc-name-row" class="text-[15px] leading-[19px] font-semibold truncate" style="color:#0b1220;">-</p></div>
+                    </div>
+                    <div class="h-[64px] rounded-[22px] flex items-center gap-[14px] px-[16px]" style="background:#f8fafd; box-shadow:0 2px 8px rgba(30,64,175,.04);">
+                        <span class="w-[38px] h-[38px] rounded-[12px] flex items-center justify-center" style="background:#e8f0fe; color:#2563eb;"><i class="fas fa-phone text-[16px]"></i></span>
+                        <div class="min-w-0"><p class="text-[11px] tracking-[0.1em]" style="color:#64748b;">USER ID</p><p id="acc-phone" class="text-[15px] leading-[19px] font-semibold truncate" style="color:#0b1220;"></p></div>
+                    </div>
+                    <div class="h-[64px] rounded-[22px] flex items-center gap-[14px] px-[16px]" style="background:#f8fafd; box-shadow:0 2px 8px rgba(30,64,175,.04);">
+                        <span class="w-[38px] h-[38px] rounded-[12px] flex items-center justify-center" style="background:#e8f0fe; color:#2563eb;"><i class="fas fa-envelope text-[16px]"></i></span>
+                        <div class="min-w-0"><p class="text-[11px] tracking-[0.1em]" style="color:#64748b;">USERNAME</p><p id="acc-email" class="text-[15px] leading-[19px] font-semibold truncate" style="color:#0b1220;">user@email.com</p></div>
+                    </div>
+                    <div class="h-[64px] rounded-[22px] flex items-center gap-[14px] px-[16px]" style="background:#f8fafd; box-shadow:0 2px 8px rgba(30,64,175,.04);">
+                        <span class="w-[38px] h-[38px] rounded-[12px] flex items-center justify-center" style="background:#e8f0fe; color:#2563eb;"><i class="fas fa-file-lines text-[16px]"></i></span>
+                        <div class="min-w-0"><p class="text-[11px] tracking-[0.1em]" style="color:#64748b;">USER ID</p><p id="acc-user-id" class="text-[15px] leading-[19px] font-semibold truncate" style="color:#0b1220;">-</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <div class="mx-[7px] mt-[14px]">
+                <button onclick="handleLogout()" class="w-full h-[46px] rounded-[16px] flex items-center justify-center gap-2 text-white text-[15px] font-bold active:scale-[.98] transition" style="background:#001b2e;">
+                    <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+            </div>
+        </section>

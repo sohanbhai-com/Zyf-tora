@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- সবসময় লাইট মোড (মোবাইলে ডার্ক মোড/অটো-ডার্ক থাকলেও) -->
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="theme-color" content="#0b1f36">
+    <style>
+        :root { color-scheme: only light; }
+        html, body { background: #ffffff; color-scheme: only light; }
+    </style>
+    <title>{{SITE_NAME}}</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;600;700&family=Roboto:wght@500;700&family=Bree+Serif&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="/app.css?v={{V}}">
+    <link rel="stylesheet" href="/theme.css?v={{V}}">
+<style>*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.animate-fade-in{animation:none!important}</style>
+<style>
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;scroll-behavior:auto!important}
+*:not([class*=spin]):not([class*=load]),*::before,*::after{animation-iteration-count:1!important;animation-duration:.2s!important}
+</style>
+</head>
+<body class="select-none bg-slate-50">
+<div id="splash" style="position:fixed;inset:0;z-index:99999;background:#0b1f36;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif">
+<img src="/logo.png" alt="" style="width:96px;height:96px;border-radius:22px"><h2 style="margin:16px 0 0">{{SITE_NAME}}</h2></div>
+
+
+<div id="app-content" class="relative max-w-md mx-auto bg-slate-50 min-h-screen shadow-2xl">
+    <header class="bg-white/90 backdrop-blur-md p-4 sticky top-0 z-40 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-2">
+            <img id="header-logo-img" src="/logo.png" alt="" class="h-16 object-contain">
+            <span class="site-name text-lg font-extrabold whitespace-nowrap" style="color:#000;">{{SITE_NAME}}</span>
+        </div>
+        <div id="header-balance-container" class="hidden items-center gap-2.5" style="font-family:'Roboto','Poppins',sans-serif;">
+            <div class="flex items-center gap-2 h-10 px-4 rounded-full text-white font-bold text-base" style="background-color:#001b2e; box-shadow:0 6px 14px rgba(0,27,46,0.25);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M3 7h16a2 2 0 0 1 2 2v3h-5a2 2 0 0 0 0 4h5"/><circle cx="16.5" cy="14" r=".6" fill="currentColor"/></svg>
+                <span><span id="header-balance">0</span>🪙</span>
+            </div>
+            <button onclick="openProfileDrawer()" aria-label="Profile" class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-white text-xl active:scale-95 transition" style="background-color:#ec407a; border:2px solid #fff; box-shadow:0 0 0 2px #c9d1da;">
+                <span id="header-avatar-initial">U</span>
+                <img id="header-avatar-img" src="" class="w-full h-full object-cover hidden" alt="">
+            </button>
+        </div>
+        <div id="header-login-container">
+            <button onclick="showAuthPage()" style="background-color:#001b2e; font-family:'Roboto','Poppins',sans-serif;" class="text-white px-4 py-2 rounded-lg text-sm font-bold hover:opacity-90 active:scale-95 transition">
+                Login
+            </button>
+        </div>
+    </header>
+
+    <div id="notice-section" class="mb-0 px-2 pt-2">
+        <div id="notice-box" class="relative" style="background:#000; color:#fff; padding:8px 40px 8px 8px; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;">
+            <div style="font-family:'Bree Serif',serif; font-weight:700; font-size:24px; line-height:32px; color:#fff;">Notice:</div>
+            <div id="notice-text" style="font-family:'Noto Serif Bengali','Bree Serif',serif; font-weight:500; font-size:15px; line-height:19px; color:#fff; margin-top:2px; word-break:break-word;"></div>
+            <button onclick="document.getElementById('notice-section').style.display='none'" aria-label="Close" class="absolute flex items-center justify-center" style="right:8px; top:6px; width:22px; height:22px; color:#fff; background:transparent; border:0; padding:0;">
+                <i class="far fa-circle-xmark" style="font-size:22px; line-height:22px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <main class="p-3 relative pb-20 has-footer">
+<!--SECTIONS-->
+        </main>
+
+    <!-- Global footer: Stay Connected / Support Center (সব পেজে দেখাবে, Login পেজ বাদে) -->
+    <footer id="site-footer" class="mt-2 px-5 pt-8 pb-32 text-white" style="background-color:#07124a;">
+                <h3 class="text-xl font-bold tracking-wider uppercase" style="font-family:'Bree Serif',serif;">Stay Connected</h3>
+                <p class="mt-3 text-xs" style="color:rgba(255,255,255,0.75);">যেকোন সমস্যা হলে টেলিগ্রামে মেসেজ দিন</p>
+                <div class="flex gap-3 mt-4">
+                    <a id="about-facebook" href="#" target="_blank" aria-label="Facebook" class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg no-underline active:scale-95 transition" style="border:1px solid rgba(255,255,255,0.35);"><i class="fab fa-facebook-f"></i></a>
+                    <a id="about-whatsapp" href="#" target="_blank" aria-label="WhatsApp" class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg no-underline active:scale-95 transition" style="border:1px solid rgba(255,255,255,0.35);"><i class="fab fa-whatsapp"></i></a>
+                    <a id="about-youtube" href="#" target="_blank" aria-label="YouTube" class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg no-underline active:scale-95 transition" style="border:1px solid rgba(255,255,255,0.35);"><i class="fab fa-youtube"></i></a>
+                    <a id="about-mail" href="mailto:" aria-label="Email" class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg no-underline active:scale-95 transition" style="border:1px solid rgba(255,255,255,0.35);"><i class="far fa-envelope"></i></a>
+                </div>
+
+                <h3 class="mt-10 text-xl font-bold tracking-wider uppercase" style="font-family:'Bree Serif',serif;">Support Center</h3>
+                <a id="contact-telegram" href="#" target="_blank" class="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 no-underline text-white" style="border:1px solid rgba(255,255,255,0.35);">
+                    <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:#e5e7eb; color:#07124a;"><i class="fab fa-telegram-plane text-lg"></i></span>
+                    <span class="w-0.5 self-stretch" style="background:rgba(255,255,255,0.45);"></span>
+                    <span>
+                        <span class="block text-sm font-bold" style="font-family:'Bree Serif',serif;">Help line [9AM-12PM]</span>
+                        <span class="block text-sm" style="color:rgba(255,255,255,0.8);">টেলিগ্রামে সাপোর্ট</span>
+                    </span>
+                </a>
+
+                <div class="mt-8 pt-5 text-center" style="border-top:1px solid rgba(255,255,255,0.12);">
+                    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-bold" style="color:rgba(255,255,255,0.6); font-family:'Roboto',sans-serif;">
+                        <a href="#" class="foot-link" onclick="showSec('about'); return false;">About Us</a>
+                        <a href="#" class="foot-link" onclick="showSec('terms'); return false;">Terms &amp; Conditions</a>
+                        <a href="#" class="foot-link" onclick="showSec('privacy'); return false;">Privacy Policy</a>
+                        <a href="#" class="foot-link" onclick="showSec('refund'); return false;">Refund &amp; Return Policy</a>
+                        <a href="#" class="foot-link" onclick="showSec('delete'); return false;">Delete Account Policy</a>
+                    </div>
+                    <p class="mt-5 text-xs leading-relaxed" style="color:rgba(255,255,255,0.65); font-family:'Bree Serif',serif;">
+                       © {{SITE_NAME}} | All Rights Reserved | Developed by <a href="https://t.me/teamsohan.page.gd" target="_blank" class="font-bold text-white no-underline"><br>Team Sohan</a>
+                    </p>
+                </div>
+            </footer>
+    
+    <div id="profile-drawer" class="fixed inset-0 z-[43] flex justify-center pointer-events-none">
+    <div class="relative w-full max-w-md h-full overflow-hidden">
+        <div id="drawer-overlay" onclick="closeProfileDrawer()" class="absolute inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+        <aside id="drawer-panel" class="absolute right-0 top-0 bottom-0 w-[70%] bg-white shadow-2xl overflow-y-auto" inert>
+            <div class="px-4 pt-5 pb-3 flex flex-col items-center">
+                <div class="flex items-center gap-3 w-full">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center text-white text-2xl overflow-hidden" style="background-color:#ec407a; font-family:'Roboto',sans-serif;">
+                        <span id="drawer-initial">U</span>
+                        <img id="drawer-img" src="" class="w-full h-full object-cover hidden" alt="">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-bold truncate" style="font-family:'Bree Serif',serif; color:#2d3748;">Hi, <span id="drawer-name">User</span></p>
+                        <p id="drawer-email" class="text-xs truncate" style="font-family:'Roboto',sans-serif; color:#4a5568;"></p>
+                    </div>
+                </div>
+                <button onclick="closeProfileDrawer(); handleLogout();" class="mt-3 flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-white font-bold text-xs active:scale-95 transition" style="background-color:#001b2e; font-family:'Roboto',sans-serif;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+                    Logout
+                </button>
+            </div>
+            <div class="border-t border-slate-200"></div>
+            <nav>
+                <button onclick="drawerGo('account')" class="w-full flex items-center gap-3 px-5 py-3.5 text-left active:bg-slate-100 transition">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#2d3748" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.5 20.5 11v8.5a1.5 1.5 0 0 1-1.5 1.5h-3.5v-6h-7v6H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
+                    <span class="text-base" style="font-family:'Bree Serif',serif; color:#0f1b2d;">My Account</span>
+                </button>
+                <button onclick="drawerGo('history')" class="w-full flex items-center gap-3 px-5 py-3.5 text-left active:bg-slate-100 transition">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#2d3748" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+                    <span class="text-base" style="font-family:'Bree Serif',serif; color:#0f1b2d;">My Orders</span>
+                </button>
+                <button onclick="drawerGo('referral')" class="w-full flex items-center gap-3 px-5 py-3.5 text-left active:bg-slate-100 transition">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#2d3748" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
+                    <span class="text-base" style="font-family:'Bree Serif',serif; color:#0f1b2d;">Referral</span>
+                </button>
+                <button onclick="drawerGo('addmoney')" class="w-full flex items-center gap-3 px-5 py-3.5 text-left active:bg-slate-100 transition">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#2d3748" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4M2.5 5.5h3"/><rect x="5" y="8" width="16" height="12.5" rx="2.5"/><rect x="14.5" y="12.5" width="6.5" height="3.5" rx="1.5"/></svg>
+                    <span class="text-base" style="font-family:'Bree Serif',serif; color:#0f1b2d;">Claim Coin</span>
+                </button>
+                <button onclick="closeProfileDrawer(); openContactUs();" class="w-full flex items-center gap-3 px-5 py-3.5 text-left active:bg-slate-100 transition">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#2d3748" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+                    <span class="text-base" style="font-family:'Bree Serif',serif; color:#0f1b2d;">Contact Us</span>
+                </button>
+            </nav>
+            <div class="border-t border-slate-200 mt-1"></div>
+            <div class="flex justify-center py-3">
+                <button onclick="openSupport();" class="flex items-center gap-2 px-7 py-2 rounded-lg text-white font-bold text-sm active:scale-95 transition" style="background-color:#001b2e; font-family:'Roboto',sans-serif; box-shadow:0 8px 16px rgba(0,27,46,0.25);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14v-2.2a7.5 7.5 0 0 1 15 0V14"/><rect x="3" y="12.5" width="3.4" height="5.5" rx="1.5"/><rect x="17.6" y="12.5" width="3.4" height="5.5" rx="1.5"/><path d="M19.3 18v.8a2.7 2.7 0 0 1-2.7 2.7H13.5"/></svg>
+                    Support
+                </button>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<div id="fab-container" class="fixed bottom-20 right-5" style="z-index:44;">
+        <div class="flex items-center gap-2">
+            <div class="relative flex flex-col items-center">
+                <div id="fab-options" class="absolute bottom-[4.75rem] space-y-4 transition-all duration-300 ease-out transform translate-y-4 opacity-0 pointer-events-none">
+                     <a id="link-whatsapp" href="#" target="_blank" class="fab-sub fab-wa">
+                        <i class="fab fa-whatsapp text-[26px]"></i>
+                    </a>
+                     <a id="link-telegram" href="#" target="_blank" class="fab-sub fab-tg">
+                        <span class="tg-inner"><i class="fas fa-paper-plane text-[13px]" style="color:#2f8cf5; margin-right:1px;"></i></span>
+                    </a>
+                </div>
+                <button id="fab-toggler" onclick="toggleFabMenu()" class="relative w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl transition-all duration-300 ease-in-out focus:outline-none">
+                    <i id="fab-icon-open" class="fas fa-headset transition-all duration-300 transform"></i>
+                    <i id="fab-icon-close" class="fas fa-times absolute transition-all duration-300 transform scale-0 opacity-0 -rotate-180"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav id="bottom-nav" class="fixed bottom-0 w-full bg-white/95 backdrop-blur-sm border-t border-gray-100/50 py-3 px-6 shadow-[0_-5px_20px_rgba(0,0,0,0.03)] z-40 max-w-md mx-auto left-0 right-0 rounded-t-[20px]">
+        <div id="nav-user" class="hidden flex justify-between items-end">
+            <button onclick="showSec('home')" data-nav="home" class="nav-item gnav-item active-tab flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4V19a2 2 0 0 1-2 2h-4.2v-6.2H9.2V21H5a2 2 0 0 1-2-2z"/></svg>
+                <span class="text-[11px] font-bold whitespace-nowrap">Home</span>
+            </button>
+            <button onclick="showSec('history')" data-nav="history" class="nav-item gnav-item flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="13" rx="1.5"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+                <span class="text-[11px] font-bold whitespace-nowrap">My Orders</span>
+            </button>
+            <button onclick="showSec('addmoney')" data-nav="addmoney" class="nav-item gnav-item flex flex-col items-center gap-1 flex-1">
+                <span class="flex items-center justify-center rounded-full -mt-9 text-white" style="width:62px;height:62px;background-color:#001b2e;border:5px solid #fff;box-shadow:0 -4px 14px rgba(0,27,46,0.12), 0 6px 14px rgba(0,27,46,0.2);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+                </span>
+                <span class="text-[11px] font-bold whitespace-nowrap">Claim Coin</span>
+            </button>
+            <button onclick="showSec('referral')" data-nav="referral" class="nav-item gnav-item flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h3M16 14h.01"/></svg>
+                <span class="text-[11px] font-bold whitespace-nowrap">Referral</span>
+            </button>
+            <button onclick="showSec('account')" data-nav="account" class="nav-item gnav-item flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.6-4 3.5-6 7.5-6s6.900 2 7.500 6"/></svg>
+                <span class="text-[11px] font-bold whitespace-nowrap">My Account</span>
+            </button>
+            <button id="nav-admin" type="button" onclick="location.href='/admin.php'" style="display:none" class="gnav-item flex-col items-center gap-1 flex-1"><i class="fas fa-user-shield text-[18px]"></i><span class="text-[10px] font-semibold">Admin</span></button>
+        </div>
+    
+        <div id="nav-guest" class="flex justify-between items-center">
+            <button onclick="showSec('home')" data-nav="home" class="nav-item gnav-item active-tab flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4V19a2 2 0 0 1-2 2h-4.2v-6.2H9.2V21H5a2 2 0 0 1-2-2z"/></svg>
+                <span class="text-[11px] font-bold">Home</span>
+            </button>
+            <button onclick="openTutorial()" class="gnav-item flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg>
+                <span class="text-[11px] font-bold">Tutorial</span>
+            </button>
+            <button onclick="showSec('gamelist')" data-nav="gamelist" class="nav-item gnav-item flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/><path d="M17 15.8v1.6h1.5"/></svg>
+                <span class="text-[11px] font-bold">Category</span>
+            </button>
+            <button onclick="openContactUs()" data-nav="contact" class="nav-item gnav-item flex flex-col items-center gap-1 flex-1">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14v-2.2a7.5 7.5 0 0 1 15 0V14"/><rect x="3" y="12.5" width="3.4" height="5.5" rx="1.5"/><rect x="17.6" y="12.5" width="3.4" height="5.5" rx="1.5"/><path d="M19.3 18v.8a2.7 2.7 0 0 1-2.7 2.7H13.5"/></svg>
+                <span class="text-[11px] font-bold">Contact Us</span>
+            </button>
+        </div>
+    </nav>
+</div>
+
+
+
+<!-- INSTALL APP BAR -->
+<div id="install-bar" style="display:none;position:fixed;left:0;right:0;bottom:71px;max-width:448px;margin:0 auto;padding:0 76px 0 10px;z-index:45;pointer-events:none;">
+    <div style="pointer-events:auto;background:#fff;border:1px solid #eef1f5;border-radius:20px;height:60px;display:flex;align-items:center;gap:10px;padding:0 12px 0 12px;box-shadow:0 6px 22px rgba(15,23,42,0.16);">
+        <div style="width:38px;height:38px;border-radius:9999px;background:#e5e7eb;border:1px solid #d1d5db;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;font-family:Roboto,Poppins,sans-serif;line-height:1.2;">
+            <div style="font-size:17px;font-weight:700;color:#0b1220;white-space:nowrap;">Install App</div>
+            <div style="font-size:15px;font-weight:500;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Install the app for faster access</div>
+        </div>
+        <button onclick="installAppNow()" style="background:#001b2e;color:#fff;border:0;border-radius:12px;height:33px;padding:0 15px;font-family:Roboto,Poppins,sans-serif;font-size:16px;font-weight:700;flex-shrink:0;">Install</button>
+        <button onclick="closeInstallBar()" aria-label="Close" style="background:transparent;border:0;color:#6b7280;font-size:16px;line-height:1;padding:4px 4px;flex-shrink:0;"><i class="fas fa-xmark"></i></button>
+    </div>
+</div>
+
+
+<!--SCRIPTS-->
+</body>
+</html>

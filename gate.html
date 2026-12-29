@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px 20px">
+<img src="/logo.png" alt="" style="width:96px;height:96px;border-radius:22px"><p id="msg">লোড হচ্ছে...</p>
+<script>
+(function () {
+    var msg = document.getElementById('msg');
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg || !tg.initData) { msg.textContent = 'এই অ্যাপটি শুধু টেলিগ্রাম থেকে খোলা যাবে।'; return; }
+    tg.ready();
+    fetch('/api/auth/telegram', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData: tg.initData })
+    }).then(function (r) {
+        return r.json().then(function (d) { if (!r.ok) throw new Error(d.error); });
+    }).then(function () {
+        var last = +sessionStorage.getItem('tgGate') || 0;
+        if (Date.now() - last < 10000) throw new Error('কুকি চালু করে আবার অ্যাপটি খুলুন।');
+        sessionStorage.setItem('tgGate', Date.now());
+        location.reload();
+    }).catch(function (e) { msg.textContent = e.message || 'লগইন হয়নি।'; });
+})();
+</script>
+</body>
+</html>

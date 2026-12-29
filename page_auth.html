@@ -1,0 +1,201 @@
+<section id="auth-sec" class="hidden animate-fade-in">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden relative p-6">
+                
+                <button onclick="showSec('home')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 transition z-10">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+
+                <div id="login-view">
+                    <div class="relative overflow-hidden -mx-6 -mt-6 mb-7 px-6 pt-8 pb-7" style="background:linear-gradient(180deg,#f8f9fb,#f3f5f8); font-family:'Roboto','Poppins',sans-serif;">
+                        <div class="absolute rounded-full" style="width:230px;height:230px;right:-70px;top:-90px;background:#e5e7eb;"></div>
+
+                        <div class="relative z-[1] max-w-[58%]">
+                            <div class="flex items-center gap-2.5 mb-5">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background:#001b2e;"></span>
+                                <span class="text-[11px] font-bold tracking-[0.12em]" style="color:#001b2e;">SECURE ACCOUNT ACCESS</span>
+                            </div>
+                            <h2 class="font-extrabold leading-[0.95]" style="font-size:40px; letter-spacing:-1.5px; color:#0b1220;">Welcome<br><span style="color:#001b2e;">Back</span></h2>
+                            <p class="mt-4 text-[13px] leading-snug" style="color:#64748b;">Fast, secure and simple access to your <span class="site-name">{{SITE_NAME}}</span> account.</p>
+                            <div class="mt-5 h-1 w-9 rounded-full" style="background:#001b2e;"></div>
+                        </div>
+
+                        <div class="absolute z-[1]" style="right:14px; top:46px; width:96px; height:150px;">
+                            <svg class="absolute" style="left:-30px; top:34px; width:150px; height:100px;" viewBox="0 0 150 100" fill="none" stroke="#9aa3ad" stroke-width="2" opacity=".7">
+                                <ellipse cx="75" cy="50" rx="68" ry="26" transform="rotate(-14 75 50)"/>
+                                <ellipse cx="75" cy="50" rx="58" ry="22" transform="rotate(10 75 50)"/>
+                            </svg>
+                            <div class="absolute inset-0" style="transform:rotate(6deg);">
+                                <div class="absolute inset-0 rounded-[18px]" style="background:linear-gradient(180deg,#fff,#eef1f5); border:4px solid #001b2e; box-shadow:0 14px 24px rgba(15,23,42,0.18);"></div>
+                                <div class="absolute left-1/2 -translate-x-1/2 top-2.5 h-1.5 w-8 rounded-full" style="background:#1b2437;"></div>
+                                <div class="absolute left-1/2 -translate-x-1/2 top-[34px] w-10 h-10 rounded-full flex items-center justify-center" style="background:#e1e4e9;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001b2e" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg>
+                                </div>
+                                <div class="absolute left-4 top-[84px] h-2 w-[54px] rounded-full" style="background:#d3d9e3;"></div>
+                                <div class="absolute left-6 top-[98px] h-2 w-[40px] rounded-full" style="background:#d3d9e3;"></div>
+                            </div>
+                            <div class="absolute flex items-center justify-center bg-white rounded-xl" style="width:34px;height:34px;right:-18px;top:10px;border:1px solid #e2e8f0;box-shadow:0 6px 14px rgba(15,23,42,0.1);">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#001b2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            </div>
+                            <div class="absolute flex items-center justify-center bg-white rounded-xl" style="width:34px;height:34px;right:-20px;bottom:6px;border:1px solid #e2e8f0;box-shadow:0 6px 14px rgba(15,23,42,0.1);">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#001b2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-family:'Roboto','Poppins',sans-serif;">
+                        <div class="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 px-3 py-3 mb-3" style="background:#f1f3f6;">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color:#001b2e; box-shadow:0 8px 16px rgba(0,27,46,0.25);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M8.8 15.5c.7-1.6 1.9-2.4 3.2-2.4s2.5.8 3.2 2.4"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-base font-bold leading-tight" style="color:#0b1220; letter-spacing:-0.5px;">Sign in to continue</p>
+                                <p class="text-xs" style="color:#64748b;">Access your account securely</p>
+                            </div>
+                        </div>
+
+                        
+
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Email address</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-3" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                            <input type="email" id="login-email" placeholder="Enter your email" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                        </div>
+
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Password</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-4" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <input type="password" id="login-pass" placeholder="Enter your password" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                            <button type="button" aria-label="Show password" onclick="const i=document.getElementById('login-pass'); i.type = i.type==='password' ? 'text' : 'password';" class="shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+
+                        <button onclick="handleLogin()" class="w-full flex items-center justify-center gap-3 rounded-xl text-white font-bold text-sm py-3 active:scale-[0.99] transition" style="background-color:#001b2e; box-shadow:0 12px 22px rgba(0,27,46,0.28);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h11M10 8l4 4-4 4"/><path d="M15 4h2.5A2.5 2.5 0 0 1 20 6.500v11a2.5 2.5 0 0 1-2.5 2.5H15"/></svg>
+                            Sign In
+                        </button>
+
+                        <div class="google-login-box hidden">
+                            <div class="g-or"><span>অথবা</span></div>
+                            <div class="g-wrap">
+                                <div class="g-face"><span class="g-ico"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.2A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg></span><span class="g-txt">Gmail দিয়ে লগইন করুন</span><i class="fas fa-arrow-right g-arr"></i></div>
+                                <div class="google-btn"></div>
+                            </div>
+                            <p class="g-note"><i class="fas fa-shield-halved"></i> এক ট্যাপে নিরাপদ — পাসওয়ার্ড মনে রাখতে হবে না</p>
+                        </div>
+
+
+                        <div class="grid grid-cols-3 gap-2 text-center mt-6">
+                            <div>
+                                <div class="mx-auto w-9 h-9 rounded-full flex items-center justify-center mb-2" style="background:#e5e8ed;"><span style="color:#f5b82e; font-size:15px;">⚡</span></div>
+                                <p class="text-xs font-bold" style="color:#0f1b2d;">Fast</p>
+                                <p class="text-[11px]" style="color:#7b8aa0;">Instant access</p>
+                            </div>
+                            <div>
+                                <div class="mx-auto w-9 h-9 rounded-full flex items-center justify-center mb-2" style="background:#e5e8ed;"><span style="color:#0f1b2d; font-size:15px;">✓</span></div>
+                                <p class="text-xs font-bold" style="color:#0f1b2d;">Secure</p>
+                                <p class="text-[11px]" style="color:#7b8aa0;">Safe login</p>
+                            </div>
+                            <div>
+                                <div class="mx-auto w-9 h-9 rounded-full flex items-center justify-center mb-2" style="background:#e5e8ed;"><span style="color:#0f1b2d; font-size:13px;">♥</span></div>
+                                <p class="text-xs font-bold" style="color:#0f1b2d;">Trusted</p>
+                                <p class="text-[11px]" style="color:#7b8aa0;">Easy &amp; reliable</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 py-2.5 mt-5" style="background:#f1f3f6;">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0" style="background-color:#001b2e;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold" style="color:#0f1b2d;">Your data is safe</p>
+                                <p class="text-[11px]" style="color:#64748b;">Secure authentication protects your account.</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-5 mb-1 text-center text-xs" style="color:#64748b;">
+                            New user to <span class="site-name">{{SITE_NAME}}</span>? <button onclick="toggleAuth('register')" class="font-bold" style="color:#001b2e;">Create an account</button>
+                        </p>
+                    </div>
+                </div>
+
+                <div id="register-view" class="hidden">
+                    <div style="font-family:'Roboto','Poppins',sans-serif;">
+                        <div class="relative overflow-hidden -mx-6 -mt-6 mb-5 px-6 pt-8 pb-6 text-center" style="background:linear-gradient(180deg,#f8f9fb,#f3f5f8);">
+                            <div class="absolute rounded-full" style="width:230px;height:230px;right:-80px;top:-100px;background:#e5e7eb;"></div>
+                            <div class="relative z-[1]">
+                                <div class="flex items-center justify-center gap-2.5 mb-3">
+                                    <span class="w-2 h-2 rounded-full" style="background:#001b2e;"></span>
+                                    <span class="text-[11px] font-bold tracking-[0.14em]" style="color:#001b2e;">JOIN <span class="site-name" style="text-transform:uppercase;">{{SITE_NAME}}</span></span>
+                                </div>
+                                <h2 class="font-extrabold" style="font-size:30px; letter-spacing:-1.2px; color:#0b1220; line-height:1.05;">Create your account</h2>
+                                <p class="mt-3 text-xs leading-relaxed" style="color:#64748b;">Register once and enjoy faster orders, secure wallet access and an easier top-up experience.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:#e5e8ed;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.5-3.600 3-5.500 6.500-5.500s6 1.900 6.500 5.500"/><path d="M19 8v6M16 11h6"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-base font-bold leading-tight" style="color:#0b1220; letter-spacing:-0.5px;">Create an account</p>
+                                <p class="text-xs" style="color:#64748b;">Enter your details to get started</p>
+                            </div>
+                        </div>
+
+                        
+
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Full name</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-3" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.5-6 7.500-6s6.900 2.200 7.500 6"/></svg>
+                            <input type="text" id="reg-name" placeholder="Enter your full name" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                            
+                        </div>
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Phone number</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-3" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.500l1.500 4-2 1.500a11 11 0 0 0 6.500 6.500l1.500-2 4 1.500V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                            <input type="tel" id="reg-phone" placeholder="Enter phone number" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                            
+                        </div>
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Email address</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-3" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                            <input type="email" id="reg-email" placeholder="Enter your email" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                            
+                        </div>
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Password</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-3" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <input type="password" id="reg-pass" placeholder="Create password" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                            <button type="button" onclick="const i=document.getElementById('reg-pass'); const sh=i.type==='password'; i.type=sh?'text':'password'; this.innerText=sh?'Hide':'Show';" class="shrink-0 text-xs font-bold" style="color:#0f1b2d;">Show</button>
+                        </div>
+                        <label class="block text-xs font-bold mb-1.5" style="color:#1f2937;">Confirm password</label>
+                        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 px-3 mb-4" style="background:#f8faff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8aa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <input type="password" id="reg-pass2" placeholder="Repeat password" class="flex-1 py-2.5 bg-transparent outline-none text-sm" style="color:#0f1b2d;">
+                            <button type="button" onclick="const i=document.getElementById('reg-pass2'); const sh=i.type==='password'; i.type=sh?'text':'password'; this.innerText=sh?'Hide':'Show';" class="shrink-0 text-xs font-bold" style="color:#0f1b2d;">Show</button>
+                        </div>
+                        
+                        <button onclick="handleRegister()" class="w-full flex items-center justify-center gap-3 rounded-xl text-white font-bold text-sm py-3 active:scale-[0.99] transition" style="background-color:#001b2e; box-shadow:0 12px 22px rgba(0,27,46,0.28);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.5-3.600 3-5.500 6.500-5.500s6 1.900 6.500 5.500"/><path d="M19 8v6M16 11h6"/></svg>
+                            Create Account
+                        </button>
+
+                        <div class="google-login-box hidden">
+                            <div class="g-or"><span>অথবা</span></div>
+                            <div class="g-wrap">
+                                <div class="g-face"><span class="g-ico"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.2A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg></span><span class="g-txt">Gmail দিয়ে রেজিস্টার করুন</span><i class="fas fa-arrow-right g-arr"></i></div>
+                                <div class="google-btn"></div>
+                            </div>
+                            <p class="g-note"><i class="fas fa-shield-halved"></i> এক ট্যাপে নিরাপদ — পাসওয়ার্ড মনে রাখতে হবে না</p>
+                        </div>
+
+
+                        <p class="mt-5 mb-1 text-center text-xs" style="color:#64748b;">
+                            Already have an account? <button onclick="toggleAuth('login')" class="font-bold" style="color:#001b2e;">Sign in</button>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>

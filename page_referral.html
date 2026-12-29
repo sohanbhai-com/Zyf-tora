@@ -1,0 +1,37 @@
+<section id="referral-sec" class="hidden animate-fade-in" style="padding:16px 14px 110px;background:#f8fafc;min-height:100vh;color:#0b1220">
+<style>.rc{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:12px}.rc h3{font-weight:800;margin-bottom:8px}.rg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;text-align:center}.rg .rc{margin:0;padding:12px 4px}.rg b{display:block;font-size:20px}.rb{display:block;width:100%;background:#000;color:#fff;border-radius:10px;padding:11px;font-weight:700;text-align:center;margin-top:8px}.rl{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9}#rf-link{width:100%;border:1px dashed #94a3b8;border-radius:10px;padding:10px;font-size:13px;background:#f8fafc}</style>
+<div id="rf-box"></div>
+<script>
+(function(){
+var sec=document.getElementById('referral-sec'),box=document.getElementById('rf-box'),shown=false,link='';
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function list(a,f,empty){return a.length?a.map(f).join(''):'<p style="color:#64748b">'+empty+'</p>'}
+function line(l,r){return '<div class="rl"><span>'+l+'</span><b>'+r+'</b></div>'}
+function card(t,h){return '<div class="rc"><h3>'+t+'</h3>'+h+'</div>'}
+function draw(d){
+ link=location.origin+'/?ref='+d.id;
+ var on=d.mode!=='off',offer=d.mode==='per_refer'?'প্রতি সফল রেফারে পাবেন 🪙'+ +d.coins:d.mode==='per_spend'?'আপনার রেফার করা ইউজার প্রতি 🪙'+ +d.spend+' খরচ করলে আপনি পাবেন 🪙'+ +d.coins:'রেফারেল অফার এখন বন্ধ আছে';
+ var e=encodeURIComponent(link),t=encodeURIComponent('আমার লিংক থেকে জয়েন করুন');
+ var steps=['নিচের লিংকটি কপি বা শেয়ার করুন।','বন্ধুকে ঐ লিংক খুলে নতুন অ্যাকাউন্ট খুলতে হবে।',d.mode==='per_spend'?'বন্ধু কয়েন খরচ করে কিছু কিনলে আপনি কমিশন পাবেন।':'অ্যাকাউন্ট খোলা সফল হলেই আপনি কয়েন পাবেন।','কয়েন সরাসরি আপনার ব্যালেন্সে যোগ হবে।'];
+ var rules=['নিজের লিংকে নিজে রেফার করা যাবে না।','শুধু নতুন অ্যাকাউন্ট রেফার হিসেবে গণ্য হবে।','একটি অ্যাকাউন্ট একবারই রেফার হতে পারবে।','ভুয়া বা একাধিক অ্যাকাউন্ট খুললে অ্যাকাউন্ট বন্ধ হতে পারে।'].concat(String(d.rules||'').split('\n').filter(Boolean));
+ box.innerHTML=card('🎁 রেফার করুন, কয়েন আয় করুন','<p>'+offer+'</p>'+(on&&+d.welcome>0?'<p>নতুন বন্ধু পাবে 🪙'+ +d.welcome+' ওয়েলকাম বোনাস</p>':''))
+ +'<div class="rg"><div class="rc"><b>'+d.count+'</b>মোট রেফার</div><div class="rc"><b>'+d.active+'</b>ক্রেতা</div><div class="rc"><b>🪙'+d.earned+'</b>মোট আয়</div></div>'
+ +card('আপনার রেফার লিংক','<input id="rf-link" readonly value="'+link+'"><button class="rb" data-copy>লিংক কপি করুন</button>'
+  +'<a class="rb" style="background:#16a34a" target="_blank" rel="noopener" href="https://wa.me/?text='+t+'%20'+e+'">WhatsApp</a>'
+  +'<a class="rb" style="background:#0284c7" target="_blank" rel="noopener" href="https://t.me/share/url?url='+e+'&text='+t+'">Telegram</a>'
+  +'<a class="rb" style="background:#1d4ed8" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+e+'">Facebook</a>')
+ +card('কীভাবে কাজ করে','<ol style="list-style:decimal;padding-left:20px">'+steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>')
+ +card('রেফার করার নিয়ম','<ul style="list-style:disc;padding-left:20px">'+rules.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>')
+ +card('আমার রেফার করা ইউজার',list(d.users,function(u){return line(esc(u.name)+'<br><small>'+new Date(u.date).toLocaleDateString('bn-BD')+'</small>','🪙'+u.earned)},'এখনো কাউকে রেফার করেননি।'))
+ +card('🏆 টপ রেফারার',list(d.top,function(u,i){return line((i+1)+'. '+esc(u.name),u.count+' রেফার')},'তালিকা এখনো খালি।'));
+}
+box.addEventListener('click',function(ev){var b=ev.target.closest('[data-copy]');if(!b)return;
+ var done=function(){b.textContent='কপি হয়েছে ✓'};
+ var old=function(){document.getElementById('rf-link').select();if(document.execCommand('copy'))done()};
+ navigator.clipboard?navigator.clipboard.writeText(link).then(done,old):old()});
+function check(){var v=!sec.classList.contains('hidden');if(v&&!shown){box.textContent='লোড হচ্ছে...';API.get('/api/referral').then(draw).catch(function(e){box.textContent=e.message})}shown=v}
+new MutationObserver(check).observe(sec,{attributes:true,attributeFilter:['class']});
+window.addEventListener('load',check);
+})();
+</script>
+</section>

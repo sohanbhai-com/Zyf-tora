@@ -1,0 +1,117 @@
+<section id="topup-sec" class="hidden animate-fade-in pb-10 bg-slate-50">
+            <div class="relative overflow-hidden flex items-center gap-3 mb-3 mx-2 mt-2 p-2.5 rounded-2xl border border-slate-200 bg-white shadow-sm" style="font-family:'Roboto','Poppins',sans-serif;">
+                <div class="absolute inset-y-0 right-0 w-1/2 pointer-events-none" style="background:linear-gradient(120deg,rgba(255,255,255,0) 0%,#eef1f5 100%); border-top-left-radius:100% ; "></div>
+                <button onclick="showSec('home')" class="text-gray-600 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 absolute top-2 right-2 z-10">
+                    <i class="fas fa-times text-base"></i>
+                </button>
+                <div class="relative z-[1] shrink-0 p-1 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <img id="topup-game-img" src="" class="w-14 h-14 rounded-xl object-cover">
+                </div>
+                <div class="relative z-[1] min-w-0">
+                    <h3 class="font-bold text-base leading-tight" style="color:#0b1220;" id="topup-game-title">Game Name</h3>
+                    <p class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200" style="background:#f3f4f7; color:#1f2937;"><i class="fas fa-bolt" style="color:#f5b82e;"></i><span id="topup-sub-title">২ সেকেন্ডে টপআপ</span></p>
+                </div>
+            </div>
+
+            <div class="step-card mx-2 mb-3">
+                <div class="step-head">
+                    <span class="step-num">1</span>
+                    <h3 class="step-title">Select Files</h3>
+                </div>
+                <div class="p-3">
+                    <div id="product-loader" class="hidden">
+                        <div class="sk-pack"><div class="sk sk-pack-item"></div><div class="sk sk-pack-item"></div><div class="sk sk-pack-item"></div><div class="sk sk-pack-item"></div><div class="sk sk-pack-item"></div><div class="sk sk-pack-item"></div></div>
+                    </div>
+
+                    <div id="products-grid" class="grid grid-cols-2 gap-2">
+                    </div>
+
+                    <div class="mt-3 px-1">
+                       <a href="#" onclick="openTutorial(); return false;" class="inline-flex items-center gap-2 text-xs font-bold no-underline">
+                           <i class="fas fa-external-link-alt" style="color:#4f46e5;"></i>
+                           <span style="color:#1d4ed8;">কিভাবে অর্ডার করবেন?</span>
+                           
+                       </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="player-id-section" class="step-card mx-2 mb-3">
+                <div class="step-head">
+                    <span class="step-num">2</span>
+                    <h3 class="step-title">Account Info</h3>
+                </div>
+                <div class="p-3 pb-3">
+                    <label class="block text-xs font-medium mb-1.5" style="color:#1f2937;">এখানে গেমের আইডি কোড দিন</label>
+                    <input type="text" id="game-player-id" placeholder="এখানে গেমের আইডি কোড দিন" class="w-full bg-white border-2 border-blue-200 px-3 py-2 rounded-xl focus:outline-none focus:border-blue-500 text-xs" style="color:#1f2937;" oninput="resetUidCheck()">
+
+                    <div id="uid-check-wrap" class="hidden">
+                        <button type="button" id="uidCheckBtn" onclick="uidCheck()" class="w-full mt-2 text-white active:scale-[0.99] transition" style="background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);padding:9px 12px;font-size:16px;font-weight:700;line-height:24px;border-radius:18px;box-shadow:0 8px 18px -6px rgba(37,99,235,.45);">আপনার গেম আইডির নাম চেক করুন</button>
+                        <div id="uidNameResult" class="hidden mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card mx-2 mb-3">
+                <div class="step-head">
+                    <span class="step-num">3</span>
+                    <h3 class="step-title">Select one option</h3>
+                </div>
+                <div class="p-3">
+                
+                <div class="grid grid-cols-2 gap-2.5 mb-2">
+                    <div onclick="selectPaymentOption('wallet')" id="opt-wallet" class="pay-option-card selected">
+                        <div class="h-16 flex flex-col items-center justify-center p-2">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-wallet text-orange-500 text-xl"></i>
+                                <span class="font-bold text-base text-gray-800">ওয়ালেট</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-200 text-center py-0.5 text-[11px] font-bold text-gray-600">Wallet Pay</div>
+                    </div>
+
+                    <div onclick="selectPaymentOption('instant')" id="opt-instant" class="pay-option-card">
+                        <div class="h-16 flex items-center justify-center gap-1 p-2">
+                             <img src="/img-1.webp" class="h-10000 object-contain">
+                        </div>
+                        <div class="bg-gray-200 text-center py-0.5 text-[11px] font-bold text-gray-600">Instant Pay</div>
+                    </div>
+                </div>
+
+                <div id="topup-balance-row" class="flex items-center gap-2 mb-2.5 px-1" style="font-family:'Roboto','Poppins',sans-serif;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8494" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.500h.01"/></svg>
+                    <p class="text-[11px]" style="color:#4b5563;">আপনার অ্যাকাউন্ট ব্যালেন্স <span class="font-bold ml-1" style="color:#0b1220;">🪙 <span id="topup-balance-display">0.00</span></span></p>
+                    <button type="button" id="topup-refresh-btn" onclick="refreshTopupBalance()" aria-label="Refresh balance" class="ml-1 w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center active:scale-95 transition">
+                        <i id="topup-refresh-icon" class="fas fa-sync-alt text-xs" style="color:#374151;"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 mb-3 px-1" style="font-family:'Roboto','Poppins',sans-serif;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b8494" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.500h.01"/></svg>
+                    <p class="text-[11px]" style="color:#4b5563;">প্রোডাক্ট কিনতে আপনার প্রয়োজন <span class="font-bold ml-1" style="color:#0b1220;"><span id="need-prefix">🪙 </span><span id="topup-need-display">0</span><span id="need-suffix" class="hidden"> টাকা</span></span><span id="need-dot" style="color:#4b5563;">।</span></p>
+                </div>
+
+                                <div id="topup-login-prompt" class="hidden flex items-center gap-2 mb-3 px-1">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ee9d4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.500h.01"/></svg>
+                    <p class="text-xs font-semibold" style="color:#ee9d4b; font-family:'Bree Serif',serif;">Please Login To Purchase</p>
+                </div>
+                <button id="topup-login-btn" onclick="showAuthPage()" class="hidden w-full text-white py-2.5 rounded-lg font-bold text-[13px] active:scale-[0.99] transition" style="background-color:#001b2e; box-shadow:0 10px 18px rgba(0,27,46,0.25); font-family:'Roboto','Poppins',sans-serif;">
+                     Login
+                </button>
+
+                <button id="buy-now-btn" onclick="processOrder()" class="w-full text-white py-2.5 rounded-lg font-bold text-[13px] active:scale-[0.99] transition" style="background-color:#001b2e; box-shadow:0 10px 18px rgba(0,27,46,0.25); font-family:'Roboto','Poppins',sans-serif;">
+                     Buy Now
+                </button>
+            </div>
+            </div>
+
+            <div id="game-rules-box" class="step-card mx-2 mb-6">
+                 <div class="flex items-center gap-2.5 px-3.5 py-3" style="background:#f8fafc; border-bottom:1px solid #e6eaf0; font-family:'Roboto','Poppins',sans-serif;">
+                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#001b2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M5 3h14a1 1 0 0 1 1 1v16.500l-2.300-1.500-2.200 1.500-2.200-1.500-2.200 1.500-2.200-1.500L4 20.500V4a1 1 0 0 1 1-1z" transform="translate(0 0)"/><path d="M8 8h8M8 12h5"/><path d="M15.500 12h.01"/></svg>
+                     <h3 class="font-bold text-base" style="color:#1f2937;">Rules &amp; Conditions</h3>
+                 </div>
+                 <div id="game-rules-text" class="p-3.5 text-[11px] text-gray-700 leading-relaxed space-y-2">
+                    </div>
+            </div>
+            
+            <span id="total-price" class="hidden">0</span>
+        </section>

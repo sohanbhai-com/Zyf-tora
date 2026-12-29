@@ -1,0 +1,52 @@
+<section id="addmoney-sec" class="hidden animate-fade-in pb-20 min-h-screen" style="background:#f8fafc">
+<div id="am-step-1" style="padding-top:16px"><div id="coin-box"></div></div>
+<div id="am-step-2" class="hidden"></div><div id="am-step-3" class="hidden"></div>
+<div hidden><i id="am-proceed-btn"></i><i id="new-amount-input"></i><i id="new-tutorial-video"></i><i id="pay-admin-number"></i><i id="pay-amount-display"></i><i id="pay-amount-text"></i><i id="pay-method-logo"></i><i id="pay-sender-input"></i><i id="pay-site-logo-small"></i><i id="pay-trx-input"></i><i id="payment-theme-card"></i><i id="step2-center-logo"></i><i id="step2-logo"></i></div>
+<style>.cc{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#0b1220}.cc button{background:#000;color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;white-space:nowrap}.cc button:disabled{opacity:.4}#coin-box h3{font-weight:800;margin-top:18px;color:#0b1220}</style>
+<script>
+(function(){
+var sec=document.getElementById('addmoney-sec'),box=document.getElementById('coin-box'),D,busy=false,shown=false;
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML.replace(/"/g,'&quot;')}
+function say(t,i){window.Swal?Swal.fire(t,'',i||'info'):alert(t)}
+function row(title,sub,type,id,label,off){return '<div class="cc"><div><b>'+esc(title)+'</b><div>'+sub+'</div></div><button data-t="'+type+'" data-id="'+esc(id)+'"'+(off?' disabled':'')+'>'+label+'</button></div>'}
+function draw(){
+ var h='<div class="cc"><b>আপনার কয়েন</b><b>🪙 '+D.balance+'</b></div>';
+ if(+D.daily.coins>0)h+=row('ডেইলি বোনাস','🪙 '+ +D.daily.coins,'daily','',D.dailyDone?'নেওয়া হয়েছে':'ক্লেইম',D.dailyDone);
+ h+='<h3>অ্যাড দেখে কয়েন</h3>';
+ D.ads.forEach(function(a){var n=D.watched[a.id]||0;h+=row(a.name,'🪙 '+ +a.coins+' — '+n+'/'+ +a.limit,'ad',a.id,'অ্যাড দেখুন',n>=a.limit)});
+ h+='<h3>টাস্ক</h3>';
+ D.tasks.forEach(function(t){var d=D.done[t.id];h+=row(t.title,'🪙 '+ +t.coins,'task',t.id,d?'সম্পন্ন':'শুরু করুন',d)});
+ box.innerHTML=h;
+}
+function load(){API.get('/api/coins').then(function(d){D=d;draw()}).catch(function(e){box.textContent=e.message})}
+function script(src,attr){return new Promise(function(ok,no){
+ var key=src+JSON.stringify(attr||{});var s=[].find.call(document.scripts,function(x){return x.dataset.k===key});
+ if(s)return ok();s=document.createElement('script');s.src=src;s.dataset.k=key;for(var a in attr)s.setAttribute(a,attr[a]);
+ s.onload=ok;s.onerror=function(){s.remove();no(new Error('অ্যাড লোড হয়নি'))};document.head.appendChild(s)})}
+function showAd(a){var z=String(a.zone||'').trim();
+ if(a.provider==='monetag')return script('https://libtl.com/sdk.js',{'data-zone':z,'data-sdk':'show_'+z}).then(function(){return window['show_'+z]()});
+ if(a.provider==='gigapub')return script('https://ad.gigapub.tech/script?id='+encodeURIComponent(z)).then(function(){return window.showGiga()});
+ if(a.provider==='adsgram')return script('https://sad.adsgram.ai/js/sad.min.js').then(function(){return window.Adsgram.init({blockId:z}).show()});
+ return Promise.resolve();
+}
+box.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b||busy)return;
+ var type=b.dataset.t,id=b.dataset.id,q={type:type,id:id};busy=true;b.disabled=true;
+ var it=type==='daily'?D.daily:(type==='ad'?D.ads:D.tasks).find(function(x){return x.id===id});
+ var win=type==='task'?window.open(it.url,'_blank'):null;
+ API.post('/api/coins/start',q).then(function(){
+  if(type!=='task')return showAd(it);
+  if(!win)say('পপ-আপ অনুমতি দিন, তারপর আবার চেষ্টা করুন','warning');
+  if(!win)throw new Error('পপ-আপ ব্লক হয়েছে');
+  return new Promise(function(ok){var n=Math.max(5,+it.wait||0);var t=setInterval(function(){b.textContent=n+'s';if(n--<=0){clearInterval(t);ok()}},1000)});
+ }).then(function(){return API.post('/api/coins/claim',q)})
+ .then(function(r){say('🪙 '+r.added+' কয়েন পেয়েছেন','success');API.pollNow()})
+ .catch(function(err){say((err&&(err.message||err.description))||'অ্যাড সম্পূর্ণ হয়নি','error')})
+ .then(function(){busy=false;load()});
+});
+function check(){var v=!sec.classList.contains('hidden');if(v&&!shown)load();shown=v}
+new MutationObserver(check).observe(sec,{attributes:true,attributeFilter:['class']});
+window.addEventListener('load',check);
+})();
+</script>
+</section>
