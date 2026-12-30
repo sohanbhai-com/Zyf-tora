@@ -1,9 +1,5 @@
 <?php
-require __DIR__ . '/db.php';
-$data = [
-  'categories' => run('SELECT CAST(id AS TEXT) AS id, name FROM categories ORDER BY id')->fetchAll(),
-  'games' => run('SELECT CAST(id AS TEXT) AS id, name, CAST(cat AS TEXT) AS cat, img, link FROM games ORDER BY id')->fetchAll(),
-];
+$data = json_decode((string)@file_get_contents(__DIR__ . '/games.json'), true) ?: ['categories' => [], 'games' => []];
 ?>
 <!DOCTYPE html>
 <html lang="en">

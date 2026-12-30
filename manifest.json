@@ -1,7 +1,7 @@
 {
   "name": "SOHAN GAME",
   "short_name": "SOHAN GAME",
-  "start_url": "./index.php",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1f2430",

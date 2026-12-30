@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | SOHAN GAME</title><link rel="icon" href="favicon.ico">
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:auto;padding:16px;color:#1f2430;background:#fff}img{width:56px;border-radius:12px;vertical-align:middle}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:9px;margin:5px 0;border:2px solid #1f2430;border-radius:12px}button{background:#1f2430;color:#fff}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px dashed #ccc}.row button{width:auto;background:#e8432e}</style></head><body>
+<h1><img src="logo.png" alt=""> SOHAN GAME Admin</h1>
+<h2>ক্যাটাগরি</h2><input id="cn" placeholder="Category name"><button id="ac">ক্যাটাগরি যোগ</button><div id="cl"></div>
+<h2>গেম</h2><input id="gn" placeholder="Game name"><select id="gc"></select><input id="gi" type="url" placeholder="Image link (https://...)"><input id="gl" type="url" placeholder="Game link (https://...)"><button id="ag">গেম যোগ</button><div id="gs"></div>
+<button id="dl">games.json ডাউনলোড</button><p>ডাউনলোড করা ফাইলটি GitHub রিপোতে আপলোড করে আগেরটা বদলে দিন।</p>
+<script>
+const $=id=>document.getElementById(id);
+let d;
+const id=()=>Date.now().toString(36);
+function row(text,del){const r=document.createElement('div');r.className='row';const s=document.createElement('span');s.textContent=text;const b=document.createElement('button');b.textContent='মুছুন';b.onclick=()=>{del();draw();};r.append(s,b);return r;}
+function draw(){
+  $('cl').replaceChildren(...d.categories.map(c=>row(c.name,()=>{d.categories=d.categories.filter(x=>x!==c);d.games=d.games.filter(g=>g.cat!==c.id);})));
+  $('gs').replaceChildren(...d.games.map(g=>row(g.name,()=>{d.games=d.games.filter(x=>x!==g);})));
+  const old=$('gc').value;
+  $('gc').replaceChildren(...d.categories.map(c=>new Option(c.name,c.id)));
+  if(d.categories.some(c=>c.id===old))$('gc').value=old;
+}
+$('ac').onclick=()=>{const name=$('cn').value.trim();if(!name)return;d.categories.push({id:id(),name});$('cn').value='';draw();};
+$('ag').onclick=()=>{const name=$('gn').value.trim(),cat=$('gc').value,img=$('gi').value.trim(),link=$('gl').value.trim();
+  if(!name||!cat||!/^https?:\/\//i.test(img)||!/^https?:\/\//i.test(link)){alert('নাম, ক্যাটাগরি, ছবির লিংক ও গেম লিংক ঠিকভাবে দিন');return;}
+  d.games.push({id:id(),name,cat,img,link});$('gn').value=$('gi').value=$('gl').value='';draw();};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='games.json';a.click();};
+fetch('games.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{d=j;draw();}).catch(()=>{document.body.textContent='games.json পড়া যায়নি। পেজটি আবার লোড করুন।';});
+</script></body></html>
