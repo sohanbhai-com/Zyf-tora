@@ -1,15 +1,9 @@
 services:
   - type: web
-    name: zyf-tora
+    name: sohan-game
     runtime: docker
-    plan: starter
-    healthCheckPath: /logo.png
-    disk:
-      name: zyf-data
-      mountPath: /var/data
-      sizeGB: 1
+    plan: free
+    healthCheckPath: /health.php
     envVars:
-      - key: TELEGRAM_BOT_TOKEN
-        sync: false
-      - key: MONETAG_ZONE_ID
+      - key: ADMIN_PASSWORD
         sync: false
